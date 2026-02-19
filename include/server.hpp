@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 16:09:29 by agleizes          #+#    #+#             */
-/*   Updated: 2026/02/17 17:08:29 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/02/19 21:33:10 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,18 +30,6 @@
 
 class Client;
 class Channel;
-// {
-// 	private:
-// 		int			fd;
-// 		std::string ip;
-
-// 	public:
-// 		Client(){};
-// 		int getFd() const { return fd; }
-
-// 		void setFd(int fd) { this->fd = fd; }
-// 		void setIp(std::string ipadd) { ip = ipadd; }
-// };
 
 class Server
 {

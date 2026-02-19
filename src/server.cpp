@@ -6,13 +6,57 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 20:16:38 by agleizes          #+#    #+#             */
-/*   Updated: 2026/02/17 17:01:34 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/02/19 21:50:23 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "irc.hpp"
 
 bool Server::SignalReceived = false;
+
+Server::Server()
+{
+	this->server_fd = -1;
+}
+
+Server::~Server()
+{}
+
+Server::Server(const Server &other)
+{
+	*this = other;
+}
+
+Server &Server::operator=(const Server &other)
+{
+	if (this != &other)
+	{
+		this->port = other.port;
+		this->server_fd = other.server_fd;
+		this->password = other.password;
+		this->Clients = other.Clients;
+		this->Channels = other.Channels;
+		this->fds = other.fds;
+		this->isBotfull = other.isBotfull;
+	}
+	return *this;
+}
+
+// Getters
+int Server::GetPort()
+{
+	return this->port;
+}
+
+int Server::GetFd()
+{
+	return this->server_fd;
+}
+
+/******************** */
+// je dois continuer encore ici
+/******************** */
+
 
 void Server::SignalHandler(int signal)
 {
