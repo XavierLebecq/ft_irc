@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/17 16:58:08 by agleizes          #+#    #+#             */
-/*   Updated: 2026/02/19 21:40:39 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/02 13:13:55 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,6 @@
 # include "colors.hpp"
 # include "client.hpp"
 # include "server.hpp"
+# include "channel.hpp"
 
 #endif

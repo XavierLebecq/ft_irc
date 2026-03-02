@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/17 16:52:25 by agleizes          #+#    #+#             */
-/*   Updated: 2026/02/19 21:32:54 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/02 15:26:11 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,33 +35,33 @@ class Client
 
 		~Client();
 
-		Client &operator=(const Client &other);
+		Client 		&operator=(const Client &other);
 
 		// Getters
-		int GetFd();
-		bool getRegistered();
-		bool getInvited(std::string &channelName);
-		std::string getNickname();
-		bool GetLogedin();
-		std::string getUsername();
-		std::string getIp();
-		std::string getBuffer();
-		std::string getHostName();
+		int			GetFd();
+		bool		GetRegistered();
+		bool		GetInvited(std::string &channelName);
+		std::string	GetNickname();
+		bool		GetLogedin();
+		std::string	GetUsername();
+		std::string	GetIp();
+		std::string	GetBuffer();
+		std::string	GetHostName();
 
 		// Setters
-		void SetFd(int fd);
-		void setNickname(std::string &nickname);
-		void SetLogedin(bool value);
-		void setUsername(std::string &username);
-		void SetRegistered(bool registered);
-		void setBuffer(std::string received);
-		void setRegistered(bool value);
-		void setIp(std::string ipadd);
+		void		SetFd(int fd);
+		void		SetNickname(std::string &nickname);
+		void		SetLogedin(bool value);
+		void		setUsername(std::string &username);
+		void		SetRegistered(bool registered);
+		void		SetBuffer(std::string received);
+		void		SetRegistered(bool value);
+		void		SetIp(std::string ipadd);
 
 		// Other methods
-		void clearBuffer();
-		void AddChannelInvitation(std::string &channelName);
-		void RmvChannelInvitation(std::string &channelName);
+		void		ClearBuffer();
+		void		AddChannelInvitation(std::string &channelName);
+		void		RmvChannelInvitation(std::string &channelName);
 };
 
 #endif
