@@ -6,7 +6,7 @@
 #    By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/02 01:54:22 by xlebecq           #+#    #+#              #
-#    Updated: 2026/03/03 01:08:47 by xlebecq          ###   ########.fr        #
+#    Updated: 2026/03/03 09:22:14 by xlebecq          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -35,9 +35,16 @@ OBJ_DIR		= obj
 #            SOURCES            #
 #*******************************#
 
-SRC			= $(shell find $(SRC_DIR) -name "*.cpp")
-OBJ			= $(SRC:.cpp=.o)
-DEP			= $(OBJ:.o=.d)
+SRCS		= $(shell find $(SRC_DIR) -name "*.cpp")
+OBJS		= $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
+DEPS		= $(OBJS:.o=.d)
+
+#*******************************#
+#            COLOURS            #
+#*******************************#
+
+GREEN		= \033[0;32m
+RESET		= \033[0m
 
 #*******************************#
 #             RULES             #
@@ -45,13 +52,14 @@ DEP			= $(OBJ:.o=.d)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	@printf "Linking $(NAME)...\n"
-	@$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)	
-	@printf "Build complete.\n"
+$(NAME): $(OBJS)
+	@printf "$(GREEN)Linking $(NAME)...$(RESET)\n"
+	@$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)	
+	@printf "$(GREEN)Build complete.$(RESET)\n"
 
-%.o: %.cpp
-	@printf "Compiling $<\n"
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@mkdir -p $(dir $@)
+	@printf "$(GREEN)Compiling $<$(RESET)\n"
 	@$(CXX) $(CXXFLAGS) $(CPPFLAGS) -c $< -o $@
 
 
@@ -60,13 +68,15 @@ $(NAME): $(OBJ)
 #*******************************#
 
 clean:
-	rm -f $(OBJ) $(DEP)
+	@printf "$(GREEN)Cleaning objects/deps...$(RESET)\n"
+	@rm -f $(OBJS) $(DEPS)
 
 fclean: clean
-	rm -f $(NAME) 
+	@printf "$(GREEN)Removing binary...$(RESET)\n"
+	@rm -f $(NAME) 
 
 re: fclean all
 
 .PHONY: all clean fclean re
 
--include $(DEP)
+-include $(DEPS)
