@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   client.hpp                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
+/*   By: skassimi <skassimi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/17 16:52:25 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/02 15:26:11 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/04 16:46:33 by skassimi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ class Client
 		void		SetFd(int fd);
 		void		SetNickname(std::string &nickname);
 		void		SetLogedin(bool value);
-		void		setUsername(std::string &username);
+		void		SetUsername(std::string &username);
 		void		SetRegistered(bool registered);
 		void		SetBuffer(std::string received);
 		void		SetIp(std::string ipadd);

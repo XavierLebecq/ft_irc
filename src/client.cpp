@@ -6,7 +6,7 @@
 Client::Client() : fd(-1), isOperator(false), registered(false), logedin(false)
 {}
 
-Client::Client(std::string nickname, std:;string username, int fd)
+Client::Client(std::string nickname, std::string username, int fd)
 {
     this->fd = -1;
     this->isOperator = false;
@@ -25,7 +25,7 @@ Client::Client(const Client &other)
 
 Client::~Client() {}
 Client &Client::operator=(Client const &other){
-    if(this != *other)
+    if(this != &other)
     {
         this->fd = other.fd;
         this->isOperator= other.isOperator;
@@ -40,8 +40,8 @@ Client &Client::operator=(Client const &other){
 }
 
 int Client::GetFd(){return this->fd;}
-bool Client::getRegistered(){return registered;}
-bool Client::getInvited(std::string &channelName){
+bool Client::GetRegistered(){return registered;}
+bool Client::GetInvited(std::string &channelName){
     for(size_t i = 0; i < channels.size(); i++){
         if(this->channels[i] == channelName)
             return true;
@@ -50,29 +50,30 @@ bool Client::getInvited(std::string &channelName){
 }
 std::string Client::GetNickname(){return this->nickname;}
 bool Client::GetLogedin(){return this->logedin;}
-std::string Client::getUsername(){return this->username;}
-std::string Client::getIp(){return this->ip;}
-std::string Client::getBuffer(){return this->buffer;}
-std::string Client::getHostName(){
-    std::string hostName = this->getNickname() + "!" + this->getUsername();
+std::string Client::GetUsername(){return this->username;}
+std::string Client::GetIp(){return this->ip;}
+std::string Client::GetBuffer(){return this->buffer;}
+std::string Client::GetHostName(){
+    std::string hostName = this->GetNickname() + "!" + this->GetUsername();
     return hostName;
 }
 
 void Client::SetFd(int fd){this->fd = fd;}
-void Client::SetNickname(std::string nickname){this->nickname = nickname;}
-void Client::setLogedin(bool value){this->logedin = value;}
-void Client::setUsername(std::string &username){this->username = username;}
-void Client::setRegistered(bool Registered){this->registered = Registered;}
-void Client::setBuffer(std::string received){this->buffer = received;}
-void Client::setIp(std::string ipadd){this->ip = ipadd;}
+void Client::SetNickname(std::string& nickname){this->nickname = nickname;}
+void Client::SetLogedin(bool value){this->logedin = value;}
+void Client::SetUsername(std::string &username){this->username = username;}
+void Client::SetRegistered(bool Registered){this->registered = Registered;}
+void Client::SetBuffer(std::string received){this->buffer = received;}
+void Client::SetIp(std::string ipadd){this->ip = ipadd;}
 
-void Client::clearBuffer(){buffer.clear();}
+void Client::ClearBuffer(){buffer.clear();}
 void Client::AddChannelInvitation(std::string &channelName){
-    channels.push_back(channelName);
+    this->channels.push_back(channelName);
 }
 void Client::RmvChannelInvitation(std::string &channelName){
     for(size_t i = 0; i < this->channels.size(); i++){
         if(this->channels[i] == channelName)
         { this->channels.erase(this->channels.begin() + 1); return;}
+        //erase:remove from the vector either a single element or a range of elements 
     }
 }
