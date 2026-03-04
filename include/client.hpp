@@ -55,7 +55,6 @@ class Client
 		void		setUsername(std::string &username);
 		void		SetRegistered(bool registered);
 		void		SetBuffer(std::string received);
-		void		SetRegistered(bool value);
 		void		SetIp(std::string ipadd);
 
 		// Other methods
