@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/02 12:42:59 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/02 13:17:32 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/02 15:48:51 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,16 +42,16 @@ class Channel
 
 
 		// Setters
-		void SetInviteOnly(int value);
-		void SetTopic(int topic);
-		void SetKey(int key);
-		void SetLimit(int limit);
-		void SetTopicRestricted(bool value);
-		void SetName(std::string name);
-		void SetPassword(std::string password);
-		void SetCreatedAt(std::string created_at);
-		void SetTopicContent(std::string topic_content);
-		void SetModesAtindex(size_t index, bool mode_value);
+		void		SetInviteOnly(int value);
+		void		SetTopic(int topic);
+		void		SetKey(int key);
+		void		SetLimit(int limit);
+		void		SetTopicRestricted(bool value);
+		void		SetName(std::string name);
+		void		SetPassword(std::string password);
+		void		SetCreatedAt(std::string created_at);
+		void		SetTopicContent(std::string topic_content);
+		void		SetModesAtindex(size_t index, bool mode_value);
 
 		// Getters
 		int			GetInviteOnly();
@@ -77,12 +77,12 @@ class Channel
 		void		AddAdmin(Client newAdmin);
 		void		RemoveClient(int fd);
 		void		RemoveAdmin(int fd);
-		bool		change_ClientToAdmin(std::string &nickname);
-		bool		change_AdminToClient(std::string &nickname);
+		bool		Change_ClientToAdmin(std::string &nickname);
+		bool		Change_AdminToClient(std::string &nickname);
 
 		// Send message to all clients in channel
-		void		sendToAllClients(std::string message);
-		void		sendToAllClientsExceptOne(std::string message, int fd);
+		void		SendToAllClients(std::string message);
+		void		SendToAllClientsExceptOne(std::string message, int fd);
 };
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 16:09:29 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/02 13:22:26 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/05 23:51:12 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,8 @@ class Server
 		void						AddClient(Client client);
 		void						AddChannel(Channel channel);
 		void						AddFds(pollfd fd);
-		void						set_username(std::string username, int fd);
-		void						set_nickname(std::string nickname, int fd);
+		void						Set_Username(std::string &username, int fd);
+		void						Set_Nickname(std::string nickname, int fd);
 
 		// Remove
 		void						RemoveClient(int fd);
@@ -74,25 +74,24 @@ class Server
 
 		// Close signal
 		static void					SignalHandler(int signal);
-		void						close_fds();
+		void						Close_fds();
 
 		// Server methods
-		void						init(int port, std::string password);
+		void						Init(int port, std::string password);
 		void						AcceptClient();
-		void						set_server_socket();
+		void						Set_server_socket();
 		void						ReceiveData(int fd);
 
 		// Parsing commands
-		std::vector<std::string>	split_recivedBuffer(std::string str);
-		std::vector<std::string>	split_cmd(std::string &str);
-		void						parse_cmd(std::string &cmd, int fd);
+		std::vector<std::string>	Split_recivedBuffer(std::string str);
+		std::vector<std::string>	Split_cmd(std::string &str);
+		void						Parse_cmd(std::string &cmd, int fd);
 
 		// Command Authentication
-		// bool						BypassForBot(std::string cmd, int fd);
 		bool						NotRegistered(int fd);
-		bool						nickNameInUse(std::string &name);
-		bool						isNicknameValid(std::string &name);
-		void						clent_authen(int fd, std::string passworld);
+		bool						NickNameInUse(std::string &name);
+		bool						IsNicknameValid(std::string &name);
+		void						Client_authen(int fd, std::string cmd);
 
 		// Command JOIN
 		void						JOIN(std::string cmd, int fd);
@@ -117,10 +116,23 @@ class Server
 		void						QUIT(std::string cmd, int fd);
 
 		// Command MODE
-		void						mode_cmd(std::string &cmd, int fd);
-		std::string					invite_only(Channel *channel, std::string chain);
-		std::string					topic_restricted(Channel *channel, char opera, std::string chain);
-		// je dois finir ici pour les autres modes
+		void						Mode_cmd(std::string &cmd, int fd);
+		std::string					Invite_only(Channel *channel, std::string chain);
+		std::string					Topic_restricted(Channel *channel, char opera, std::string chain);
+		std::string					Password_mode(std::vector<std::string> splited, Channel *channel, size_t &pos, char opera, int fd,  std::string chain, std::string &arguments);
+		std::string					Operator_privilege(std::vector<std::string> splited, Channel *channel, size_t &pos, char opera, int fd,  std::string chain, std::string &arguments);
+		std::string					Channel_limit(std::vector<std::string> splited, Channel *channel, size_t &pos, char opera, int fd,  std::string chain, std::string &arguments);
+		bool						Is_Valid_Limit(std::string &limit);
+		std::string					Mode_To_Append(std::string chain, char opera, char mode);
+		std::vector<std::string>	SplitParams(std::string params);
+		void						Get_Cmd_Args(std::string cmd, std::string &name, std::string &mode_set, std::string &arguments);
+
+		// Command TOPIC
+		std::string					tTopic();
+		void						TOPIC(std::string &cmd, int &fd);
+		void						INVITE(std::string &cmd, int &fd);
+		std::string					GetTopic(std::string &cmd);
+		int							GetPos(std::string &cmd);
 };
 
 #endif
