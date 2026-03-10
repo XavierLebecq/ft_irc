@@ -8,12 +8,12 @@ Client::Client() : fd(-1), isOperator(false), registered(false), logedin(false)
 
 Client::Client(std::string nickname, std::string username, int fd)
 {
-    this->fd = -1;
+    this->fd = fd;
     this->isOperator = false;
     this->registered = false;
-    this->nickname = "";
+    this->nickname = nickname;
     this->logedin = false;
-    this->username = "";
+    this->username = username;
     this->buffer = "";
     this->ip = "";
 }
@@ -37,6 +37,7 @@ Client &Client::operator=(Client const &other){
         this->ip = other.ip;
         this->channels = other.channels;
     }
+	return (*this);
 }
 
 int Client::GetFd(){return this->fd;}
@@ -73,7 +74,7 @@ void Client::AddChannelInvitation(std::string &channelName){
 void Client::RmvChannelInvitation(std::string &channelName){
     for(size_t i = 0; i < this->channels.size(); i++){
         if(this->channels[i] == channelName)
-        { this->channels.erase(this->channels.begin() + 1); return;}
+        { this->channels.erase(this->channels.begin() + i); return;}
         //erase:remove from the vector either a single element or a range of elements 
     }
 }
