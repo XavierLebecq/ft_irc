@@ -6,13 +6,14 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 20:16:38 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/10 20:43:02 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/03/10 21:19:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "irc.hpp"
 
 bool Server::SignalReceived = false;
+bool Server::isBotfull = false;
 
 Server::Server()
 {
