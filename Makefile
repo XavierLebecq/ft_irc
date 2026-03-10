@@ -21,7 +21,7 @@ MAGENTA = \033[1;35m
 NC = \033[0m
 
 # Source files
-SRC_FILES = $(SRC_DIR)/server.cpp $(SRC_DIR)/main.cpp $(SRC_DIR)/client.cpp
+SRC_FILES = $(SRC_DIR)/server.cpp $(SRC_DIR)/main.cpp $(SRC_DIR)/client.cpp  $(SRC_DIR)/channel.cpp
 HEADER_FILES = $(INC_DIR)/server.hpp $(INC_DIR)/client.hpp $(INC_DIR)/irc.hpp $(INC_DIR)/colors.hpp
 # SRC_FILES = $(SRC_DIR)/
 
