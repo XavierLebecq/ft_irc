@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 20:16:38 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/05 23:47:40 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/10 20:43:02 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -214,7 +214,6 @@ void Server::_sendReponse(std::string response, int fd)
 
 
 // Close signal
-bool Server::SignalReceived =false;
 
 void Server::SignalHandler(int signal)
 {
@@ -388,12 +387,6 @@ bool Server::NotRegistered(int fd)
 	return false;
 }
 
-void Server::_sendReponse(std::string response, int fd)
-{
-	if (send(fd, response.c_str(), response.size(), 0) == -1)
-		std::cerr << "Response send() failed" << std::endl;
-}
-
 void Server::Parse_cmd(std::string &cmd, int fd)
 {
 	if (cmd.empty())
@@ -506,7 +499,7 @@ void Server::Set_Nickname(std::string nickname, int fd)
 		if (nickname[0] == ':')
 			nickname.erase(nickname.begin());
 	}
-	Client *client = GetClient(fd);
+//	Client *client = GetClient(fd); (for compile)
 	if (pos == std::string::npos || nickname.empty())
 	{
 		_sendReponse(ERR_NOTENOUGHPARAM(std::string("*")), fd);
