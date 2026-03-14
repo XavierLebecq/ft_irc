@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 20:16:38 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/10 21:19:01 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/03/14 11:02:44 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -207,7 +207,7 @@ void Server::SendError(int code, std::string clientname, std::string channelname
 		std::cerr << "send() failed" << std::endl;
 }
 
-void Server::_sendReponse(std::string response, int fd)
+void Server::_sendResponse(std::string response, int fd)
 {
 	if (send(fd, response.c_str(), response.size(), 0) == -1)
 		std::cerr << "Response send() failed" << std::endl;
@@ -424,10 +424,10 @@ void Server::Parse_cmd(std::string &cmd, int fd)
 		else if (token.size() && (token[0] == "INVITE" || token[0] == "invite"))
 			INVITE(cmd,fd);
 		else if (token.size())
-			_sendReponse(ERR_CMDNOTFOUND(GetClient(fd)->GetNickname(), token[0]), fd);
+			_sendResponse(ERR_CMDNOTFOUND(GetClient(fd)->GetNickname(), token[0]), fd);
 	}
 	else if (!NotRegistered(fd))
-		_sendReponse(ERR_NOTREGISTERED(std::string("*")), fd);
+		_sendResponse(ERR_NOTREGISTERED(std::string("*")), fd);
 }
 
 void Server::Client_authen(int fd, std::string cmd)
@@ -442,17 +442,17 @@ void Server::Client_authen(int fd, std::string cmd)
 			cmd.erase(cmd.begin());
 	}
 	if (pos == std::string::npos || cmd.empty())
-		_sendReponse(ERR_NOTENOUGHPARAM(std::string("*")), fd);
+		_sendResponse(ERR_NOTENOUGHPARAM(std::string("*")), fd);
 	else if (client->GetRegistered() == true)
 	{
 		std::string pass = cmd;
 		if (pass == this->password)
 			client->SetRegistered(true);
 		else
-			_sendReponse(ERR_INCORPASS(std::string("*")), fd);
+			_sendResponse(ERR_INCORPASS(std::string("*")), fd);
 	}
 	else
-		_sendReponse(ERR_ALREADYREGISTERED(GetClient(fd)->GetNickname()), fd);
+		_sendResponse(ERR_ALREADYREGISTERED(GetClient(fd)->GetNickname()), fd);
 }
 
 void Server::Set_Username(std::string &username, int fd)
@@ -462,17 +462,17 @@ void Server::Set_Username(std::string &username, int fd)
 	Client *client = GetClient(fd);
 	if ((client == NULL) || splited_cmd.size() < 5)
 	{
-		_sendReponse(ERR_NOTENOUGHPARAM(client->GetNickname()), fd);
+		_sendResponse(ERR_NOTENOUGHPARAM(client->GetNickname()), fd);
 		return;
 	}
 	if (client == NULL || client->GetRegistered() == true)
 	{
-		_sendReponse(ERR_NOTREGISTERED(std::string("*")), fd);
+		_sendResponse(ERR_NOTREGISTERED(std::string("*")), fd);
 		return;
 	}
 	else if (client != NULL && client->GetUsername().empty())
 	{
-		_sendReponse(ERR_ALREADYREGISTERED(client->GetNickname()), fd);
+		_sendResponse(ERR_ALREADYREGISTERED(client->GetNickname()), fd);
 		return;
 	}
 	else
@@ -485,7 +485,7 @@ void Server::Set_Username(std::string &username, int fd)
 		client->GetLogedin() == false)
 	{
 		client->SetLogedin(true);
-		_sendReponse(RPL_CONNECTED(client->GetNickname()), fd);
+		_sendResponse(RPL_CONNECTED(client->GetNickname()), fd);
 	}
 }
 
@@ -503,7 +503,7 @@ void Server::Set_Nickname(std::string nickname, int fd)
 //	Client *client = GetClient(fd); (for compile)
 	if (pos == std::string::npos || nickname.empty())
 	{
-		_sendReponse(ERR_NOTENOUGHPARAM(std::string("*")), fd);
+		_sendResponse(ERR_NOTENOUGHPARAM(std::string("*")), fd);
 		return;
 	}
 

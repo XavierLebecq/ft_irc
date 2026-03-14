@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 16:09:29 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/05 23:51:12 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/14 11:15:14 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ class Server
 		// Send errors
 		void						SendError(int code, std::string clientname, int fd, std::string message);
 		void						SendError(int code, std::string clientname, std::string channelname, int fd, std::string message);
-		void						_sendReponse(std::string response, int fd);
+		void						_sendResponse(std::string response, int fd);
 
 		// Close signal
 		static void					SignalHandler(int signal);
@@ -102,11 +102,11 @@ class Server
 
 		// Command PART
 		void						PART(std::string cmd, int fd);
-		int							SplitPartCmd(std::string cmd, std::vector<std::string> &tmp, std::string &reason, int fd);
+		int							SplitCmdPart(std::string cmd, std::vector<std::string> &tmp, std::string &reason, int fd);
 
 		// Command KICK
 		void						KICK(std::string cmd, int fd);
-		int							SplitKickCmd(std::string cmd, std::vector<std::string> &tmp, std::string &user, int fd);
+		std::string					SplitCmdKick(std::string cmd, std::vector<std::string> &tmp, std::string &user, int fd);
 
 		// Command PRIVMSG
 		void						PRIVMSG(std::string cmd, int fd);
