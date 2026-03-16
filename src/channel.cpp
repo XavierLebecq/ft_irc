@@ -6,13 +6,11 @@
 /*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/10 21:21:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/03/10 23:34:24 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/03/14 11:07:14 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/channel.hpp"
-#include "../include/client.hpp"
-#include "../include/irc.hpp"
+#include "irc.hpp"
 
 Channel::Channel()
 	: you_can_invite(0), topic(0), key(0), limit(0), topic_restricted(false),
@@ -166,12 +164,34 @@ std::string Channel::GetCreatedAt()
 
 std::string	Channel::GetModes()
 {
-	return ("");
+	std::string modeStr = "+";
+	
+	for (size_t i = 0; i < this->modes.size(); i++)
+	{
+		if (this->modes[i].second == true)
+			modeStr += this->modes[i].first;
+	}
+	return (modeStr);
 }
 
 std::string	Channel::ClientList()
 {
-	return ("");
+	std::string	list;
+
+	for (size_t i = 0; i < this->admins.size(); i++)
+	{
+		if (!list.empty())
+			list += " ";
+		list += "@";
+		list += this->admins[i].GetNickname();
+	}
+	for (size_t i = 0; i < this->clients.size(); i++)
+	{
+		if (!list.empty())
+			list += " ";
+		list += this->clients[i].GetNickname();
+	}
+	return (list);
 }
 
 Client	*Channel::GetClient(int fd)
