@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/02 12:42:59 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/02 15:48:51 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/16 18:08:35 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ class Channel
 		int									limit;
 		bool								topic_restricted;
 		std::string 						name;
+		std::string							time_creation;
 		std::string 						password;
 		std::string 						created_at;
 		std::string 						topic_content;
@@ -46,12 +47,14 @@ class Channel
 		void		SetTopic(int topic);
 		void		SetKey(int key);
 		void		SetLimit(int limit);
-		void		SetTopicRestricted(bool value);
-		void		SetName(std::string name);
-		void		SetPassword(std::string password);
-		void		SetCreatedAt(std::string created_at);
 		void		SetTopicContent(std::string topic_content);
+		void		SetPassword(std::string password);
+		void		SetName(std::string name);
+		void		SetTime(std::string time);
+		void		SetTopicRestricted(bool value);
 		void		SetModesAtindex(size_t index, bool mode_value);
+		void		SetCreatedAt(std::string created_at);
+		void		Set_CreationTime();
 
 		// Getters
 		int			GetInviteOnly();
@@ -65,6 +68,7 @@ class Channel
 		std::string	GetTopicContent();
 		std::string	GetPassword();
 		std::string	GetName();
+		std::string	GetTime();
 		std::string	GetCreatedAt();
 		std::string	GetModes();
 		std::string	ClientList();

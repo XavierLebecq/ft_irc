@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   channel.cpp                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: xlebecq <xlebecq@student.42.fr>            +#+  +:+       +#+        */
+/*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/10 21:21:13 by xlebecq           #+#    #+#             */
-/*   Updated: 2026/03/10 23:34:24 by xlebecq          ###   ########.fr       */
+/*   Updated: 2026/03/16 18:06:53 by agleizes         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../include/channel.hpp"
-#include "../include/client.hpp"
-#include "../include/irc.hpp"
+#include "irc.hpp"
 
 Channel::Channel()
 	: you_can_invite(0), topic(0), key(0), limit(0), topic_restricted(false),
@@ -96,6 +94,19 @@ void	Channel::SetModesAtindex(size_t index, bool mode_value)
 		this->modes[index].second = mode_value;
 }
 
+void	Channel::SetTime(std::string time)
+{
+	this->time_creation = time;
+}
+
+void	Channel::Set_CreationTime()
+{
+	std::time_t _time = std::time(NULL);
+	std::ostringstream oss;
+	oss << _time;
+	this->created_at = std::string(oss.str());
+}
+
 int	Channel::GetInviteOnly()
 {
 	return (this->you_can_invite);
@@ -159,6 +170,11 @@ std::string Channel::GetName()
 	return (this->name);
 }
 
+std::string Channel::GetTime()
+{
+	return (this->time_creation);
+}
+
 std::string Channel::GetCreatedAt()
 {
 	return (this->created_at);
@@ -180,7 +196,7 @@ Client	*Channel::GetClient(int fd)
 		if (this->clients[i].GetFd() == fd)
 			return (&this->clients[i]);
 	return (NULL);
-} 
+}
 
 Client	*Channel::GetClientInChannel(std::string nickname)
 {
@@ -284,4 +300,3 @@ void	Channel::SendToAllClientsExceptOne(std::string message, int fd)
 		if (this->admins[i].GetFd() != fd)
 			send(this->admins[i].GetFd(), message.c_str(), message.size(), 0);
 }
-
