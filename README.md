@@ -64,7 +64,19 @@ irssi -c 127.0.0.1 -p 6667
 
 /join #room
 
+## Testing with netcat
+### You can test partial packet handling:
 
+```bash
+nc -C 127.0.0.1 6667
+```
+
+### Then type:
+
+```bash
+PASS password
+NICK xavier
+USER xavier 0 * :xlebecq
 
 ## Authors
 
