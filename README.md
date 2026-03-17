@@ -62,7 +62,9 @@ irssi -c 127.0.0.1 -p 6667
 
 ### Join a channel:
 
+```bash
 /join #room
+```
 
 ## Testing with netcat
 ### You can test partial packet handling:
