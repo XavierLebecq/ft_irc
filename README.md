@@ -19,15 +19,15 @@ It reproduces the core behavior of an IRC server allowing users to connect, auth
 
 ### Channel operator commands:
 
-	- KICK
-	- INVITE
-	- TOPIC
+	- KICK: remove a client from a channel
+	- INVITE: invite a client to a channel
+	- TOPIC: change or view the channel topic
 	- MODE
-		- 'i'
-		- 't'
-		- 'k'
-		- 'o'
-		- 'l'
+		- 'i': invite-only channel
+		- 't': restrict topic changes to operators
+		- 'k': set/remove channel password
+		- 'o': give/remove operator privileges
+		- 'l': set/remove user limit
 
 ## Installation
 
@@ -35,4 +35,10 @@ Compile the project using:
 
 ```bash
 make
+```
 
+Run the server with:
+
+```bash
+./ircserv <port> <password>
+```
