@@ -1,3 +1,5 @@
+*This project has been created as part of the 42 curriculum by skassimi, agleizes, xlebecq.*
+
 # FT_IRC
 
 ## Description
@@ -59,7 +61,7 @@ irssi -c 127.0.0.1 -p 6667
 ```bash
 /quote PASS password
 /nick xavier
-/quote USER xavier 0 * : Xavier
+/quote USER xavier 0 * :Xavier
 ```
 
 ### Join a channel:
@@ -81,9 +83,3 @@ nc -C 127.0.0.1 6667
 PASS password
 NICK xavier
 USER xavier 0 * :xlebecq
-
-## Authors
-
-- skassimi
-- agleizes
-- xlebecq
