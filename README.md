@@ -1,4 +1,4 @@
-# ft_irc
+# FT_IRC
 
 ## Description
 This project consists of implementing a simplified Internet Relay Chat (IRC) server in C++98.
@@ -35,19 +35,36 @@ It reproduces the core behavior of an IRC server allowing users to connect, auth
 make
 ```
 
-Run the server with:
+### Run the server with:
 
 ```bash
 ./ircserv <port> <password>
 ```
 
-Example:
+### Example:
 
 ```bash
 ./ircserv 6667 password
 ```
 
-Connect
+## Connecting with an IRC client
+### Using irssi:
+
+```bash
+irssi -c 127.0.0.1 -p 6667
+```
+
+### Then authentificate:
+
+/quote PASS password
+/nick xavier
+/quote USER xavier 0 * : Xavier
+
+### Join a channel:
+
+/join #room
+
+
 
 ## Authors
 
