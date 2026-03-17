@@ -3,9 +3,11 @@
 # FT_IRC
 
 ## Description
+
 This project consists of implementing a simplified Internet Relay Chat (IRC) server in C++98.
 
-The server uses TCP/IP communication and handles multiple clients simultaneously using non-blocking I/O.
+The goal is to understand network programming using TCP/IP and to build a server capable of handling multiple clients simultaneously using non-blocking I/0.
+
 It reproduces the core behavior of an IRC server allowing users to connect, authenticate, join channels, and exchange messages.
 
 ## Features
@@ -29,7 +31,7 @@ It reproduces the core behavior of an IRC server allowing users to connect, auth
 		- 'o': give/remove operator privileges
 		- 'l': set/remove user limit
 
-## Installation
+## Instructions
 
 ### Compile the project using:
 
