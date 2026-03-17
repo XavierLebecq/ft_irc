@@ -21,7 +21,7 @@ MAGENTA = \033[1;35m
 NC = \033[0m
 
 # Source files
-SRC_FILES = $(SRC_DIR)/server.cpp $(SRC_DIR)/main.cpp $(SRC_DIR)/client.cpp  $(SRC_DIR)/channel.cpp $(SRC_DIR)/commands.cpp $(SRC_DIR)/cmd_invite.cpp $(SRC_DIR)/cmd_kick.cpp $(SRC_DIR)/cmd_part.cpp $(SRC_DIR)/cmd_quit.cpp
+SRC_FILES = $(SRC_DIR)/server.cpp $(SRC_DIR)/main.cpp $(SRC_DIR)/client.cpp  $(SRC_DIR)/channel.cpp $(SRC_DIR)/commands.cpp $(SRC_DIR)/cmd_invite.cpp $(SRC_DIR)/cmd_kick.cpp $(SRC_DIR)/cmd_part.cpp $(SRC_DIR)/cmd_quit.cpp $(SRC_DIR)/cmd_topic.cpp
 HEADER_FILES = $(INC_DIR)/server.hpp $(INC_DIR)/client.hpp $(INC_DIR)/irc.hpp $(INC_DIR)/colors.hpp
 # SRC_FILES = $(SRC_DIR)/
 
