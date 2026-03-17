@@ -85,6 +85,7 @@ nc -C 127.0.0.1 6667
 PASS password
 NICK xavier
 USER xavier 0 * :xlebecq
+```
 
 ## Resources
 
