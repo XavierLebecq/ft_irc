@@ -85,3 +85,14 @@ nc -C 127.0.0.1 6667
 PASS password
 NICK xavier
 USER xavier 0 * :xlebecq
+
+## Resources
+
+- ft_irc guide (Medium article)
+  https://medium.com/@afatir.ahmedfatir/small-irc-server-ft-irc-42-network-7cee848de6f9
+
+- IRC server explanation (Youtube)
+  https://www.youtube.com/watch?v=Qkiu0clasuQ
+
+- Modern IRC Documentation
+  https://modern.ircdocs.horse/
