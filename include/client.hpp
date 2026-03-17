@@ -6,7 +6,7 @@
 /*   By: skassimi <skassimi@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/17 16:52:25 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/04 16:46:33 by skassimi         ###   ########.fr       */
+/*   Updated: 2026/03/17 10:25:19 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ class Client
 		void		ClearBuffer();
 		void		AddChannelInvitation(std::string &channelName);
 		void		RmvChannelInvitation(std::string &channelName);
+		void		AppendBuffer(const std::string &received);
 };
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 20:16:38 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/14 11:02:44 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/17 09:41:46 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -321,7 +321,6 @@ void Server::AcceptClient()
 
 void Server::ReceiveData(int fd)
 {
-	std::vector<std::string> cmd;
 	char buffer[1024];
 	memset(buffer, 0, sizeof(buffer));
 	Client *client = GetClient(fd);
@@ -337,14 +336,22 @@ void Server::ReceiveData(int fd)
 	}
 	else
 	{
-		client->SetBuffer(buffer);
-		if (client->GetBuffer().find("\r\n") != std::string::npos)
+		client->AppendBuffer(std::string(buffer, bytes));
+		ProcessClientBuffer(client,fd);
+	}
+}
+
+void	Server::ProcessClientBuffer(Client *client, int fd)
+{
+	size_t	pos;
+
+	while ((pos = client->GetBuffer().find("\r\n")) != std::string::npos)
+	{
+		std::string cmd = client->GetBuffer().substr(0, pos);
+		this->Parse_cmd(cmd, fd);
+		if (GetClient(fd) == NULL)
 			return;
-		cmd = Split_recivedBuffer(client->GetBuffer());
-		for (size_t i = 0; i < cmd.size(); i++)
-			this->Parse_cmd(cmd[i], fd);
-		if (GetClient(fd) != NULL)
-			GetClient(fd)->ClearBuffer();
+		client->SetBuffer(client->GetBuffer().substr(pos + 2));
 	}
 }
 

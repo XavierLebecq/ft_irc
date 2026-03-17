@@ -6,7 +6,7 @@
 /*   By: agleizes <agleizes@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/15 16:09:29 by agleizes          #+#    #+#             */
-/*   Updated: 2026/03/14 11:15:14 by agleizes         ###   ########.fr       */
+/*   Updated: 2026/03/17 09:28:01 by xlebecq          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,6 +86,7 @@ class Server
 		std::vector<std::string>	Split_recivedBuffer(std::string str);
 		std::vector<std::string>	Split_cmd(std::string &str);
 		void						Parse_cmd(std::string &cmd, int fd);
+		void						ProcessClientBuffer(Client *client, int fd);
 
 		// Command Authentication
 		bool						NotRegistered(int fd);

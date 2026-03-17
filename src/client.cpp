@@ -78,3 +78,8 @@ void Client::RmvChannelInvitation(std::string &channelName){
         //erase:remove from the vector either a single element or a range of elements 
     }
 }
+
+void	Client::AppendBuffer(const std::string &received)
+{
+	this->buffer+= received;
+}
