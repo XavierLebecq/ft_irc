@@ -1,5 +1,3 @@
-*This project has been created by skassimi, agleizes and xlebecq.*
-
 # ft_irc
 
 ## Description
@@ -42,3 +40,12 @@ Run the server with:
 ```bash
 ./ircserv <port> <password>
 ```
+
+## Authors
+
+- skassimi
+- agleizes
+- xlebecq
+
+
+*This project has been created by skassimi, agleizes and xlebecq.*
