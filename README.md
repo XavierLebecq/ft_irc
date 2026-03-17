@@ -97,3 +97,22 @@ USER xavier 0 * :xlebecq
 
 - Modern IRC Documentation
   https://modern.ircdocs.horse/
+
+### Man pages
+
+- socket(2) - create endpoint for communication
+- bind(2) - bind a socket to an address
+- listen(2) - listen for incoming connections
+- accept(2) - accept a connection
+- connect(2) - initiate a connection
+- send(2) - send data
+- recv(2) - receive data
+- poll(2) - monitor multiple file descriptors
+- fcntl(2) - set non-blocking mode
+- close(2) - close a file descriptor
+
+### AI usage
+
+AI was used as a learning support tool throughout the project.
+
+It helped to better understand the IRC protocol, networking concepts, and debugging strategies.
