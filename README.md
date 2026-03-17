@@ -29,7 +29,7 @@ It reproduces the core behavior of an IRC server allowing users to connect, auth
 
 ## Installation
 
-Compile the project using:
+# Compile the project using:
 
 ```bash
 make
@@ -41,11 +41,16 @@ Run the server with:
 ./ircserv <port> <password>
 ```
 
+Example:
+
+```bash
+./ircserv 6667 password
+```
+
+Connect
+
 ## Authors
 
 - skassimi
 - agleizes
 - xlebecq
-
-
-*This project has been created by skassimi, agleizes and xlebecq.*
