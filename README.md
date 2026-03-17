@@ -56,9 +56,11 @@ irssi -c 127.0.0.1 -p 6667
 
 ### Then authentificate:
 
+```bash
 /quote PASS password
 /nick xavier
 /quote USER xavier 0 * : Xavier
+```
 
 ### Join a channel:
 
