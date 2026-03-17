@@ -6,30 +6,30 @@
 
 This project consists of implementing a simplified Internet Relay Chat (IRC) server in C++98.
 
-The goal is to understand network programming using TCP/IP and to build a server capable of handling multiple clients simultaneously using non-blocking I/0.
+The goal is to understand network programming using TCP/IP and to build a server capable of handling multiple clients simultaneously using non-blocking I/O.
 
-It reproduces the core behavior of an IRC server allowing users to connect, authenticate, join channels, and exchange messages.
+It reproduces the core behavior of an IRC server, allowing users to connect, authenticate, join channels, and exchange messages.
 
 ## Features
 
-	- Multiple Clients handling (non-blocking sockets)
-	- Authentification system (PASS, NICK, USER)
-	- Channel management
-	- Private messaging
-	- Broadcasting messages to channel members
-	- Operator and user roles
+- Multiple clients handling (non-blocking sockets)
+- Authentication system (PASS, NICK, USER)
+- Channel management
+- Private messaging
+- Broadcasting messages to channel members
+- Operator and user roles
 
 ### Channel operator commands:
 
-	- KICK: remove a client from a channel
-	- INVITE: invite a client to a channel
-	- TOPIC: change or view the channel topic
-	- MODE
-		- 'i': invite-only channel
-		- 't': restrict topic changes to operators
-		- 'k': set/remove channel password
-		- 'o': give/remove operator privileges
-		- 'l': set/remove user limit
+- KICK: remove a client from a channel
+- INVITE: invite a client to a channel
+- TOPIC: change or view the channel topic
+- MODE:
+  - 'i': invite-only channel
+  - 't': restrict topic changes to operators
+  - 'k': set/remove channel password
+  - 'o': give/remove operator privileges
+  - 'l': set/remove user limit
 
 ## Instructions
 
@@ -52,13 +52,14 @@ make
 ```
 
 ## Connecting with an IRC client
-### Using irssi:
+
+### Using irssi
 
 ```bash
 irssi -c 127.0.0.1 -p 6667
 ```
 
-### Then authentificate:
+### Then authenticate:
 
 ```bash
 /quote PASS password
@@ -89,10 +90,10 @@ USER xavier 0 * :xlebecq
 
 ## Resources
 
-- ft_irc guide (Medium article)
+- ft_irc Implementation Guide (Medium)
   https://medium.com/@afatir.ahmedfatir/small-irc-server-ft-irc-42-network-7cee848de6f9
 
-- IRC server explanation (Youtube)
+- IRC server explanation (YouTube)
   https://www.youtube.com/watch?v=Qkiu0clasuQ
 
 - Modern IRC Documentation
@@ -116,3 +117,5 @@ USER xavier 0 * :xlebecq
 AI was used as a learning support tool throughout the project.
 
 It helped to better understand the IRC protocol, networking concepts, and debugging strategies.
+
+All AI-assisted content was reviewed, tested, and fully understood before integration.
